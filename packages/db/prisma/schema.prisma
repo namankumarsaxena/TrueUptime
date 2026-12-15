@@ -10,8 +10,9 @@ datasource db {
 
 model User {
   id    String    @id    @default(uuid())
-  username     String
-  password     String
+  username     String    @unique
+  password     String 
+  passwordHashed Boolean   @default(false)
   websites   Website[]
 }
 

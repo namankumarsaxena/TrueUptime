@@ -47,11 +47,15 @@ export async function xReadGroup(consumerGroup: string, workerId: string): Promi
     return message
 }
 
-async function xAck(consumerGroup: string, eventId: string) {
-    const res = await client.xAck(STREAM_NAME, consumerGroup, eventId)
-}
+export async function xAckBulk( consumerGroup: string, eventIds: string[]
+) {
+    if (eventIds.length === 0) {
+        return;
+    }
 
-export async function xAckBulk(consumerGroup: string, eventIds: string[]) {
-    eventIds.map(eventId => xAck(consumerGroup, eventId)
-    )
+    await client.xAck(
+        STREAM_NAME,
+        consumerGroup,
+        eventIds
+    );
 }

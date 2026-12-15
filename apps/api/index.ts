@@ -55,57 +55,104 @@ app.get("/status/:websiteId", authMiddleware, async (req, res) => {
     res.json({
         url: website.url,
         id: website.id,
-        userid: website.userId
+        userid: website.userId,
+         ticks: website.ticks
     })
 })
 
 app.post("/user/signup", async (req, res) => {
     const data = AuthInput.safeParse(req.body);
-    if (!data.success) {
-        res.status(403).send("")
+
+    if (!data.success || !data.data.username.trim()
+        || !data.data.password) {
+        res.status(400).json({
+            message: "Invalid inputs"
+        });
         return;
     }
+
+    const { username, password } = data.data;
+
+    const hashedPassword = await Bun.password.hash(
+        password,
+        "argon2id"
+    );
+
     try {
-        let user = await prismaClient.user.create({
+        const user = await prismaClient.user.create({
             data: {
-                username: data.data.username,
-                password: data.data.password
+                username,
+                password: hashedPassword,
+                passwordHashed: true
             }
-        })
-        res.json({
+        });
+
+        res.status(200).json({
             id: user.id
-        })
-    } catch(e) {
-        res.status(403).json({
-            message: "User already exist"
-        })
+        });
+
+    } catch (error) {
+        if (
+            error instanceof Error &&
+            "code" in error &&
+            error.code === "P2002"
+        ) {
+            res.status(409).json({
+                message: "Username already exists"
+            });
+            return;
+        }
+
+        res.status(500).json({
+            message: "Internal server error"
+        });
     }
-})
+});
 
 app.post("/user/signin", async (req, res) => {
     const data = AuthInput.safeParse(req.body);
+
     if (!data.success) {
-        res.status(403).send("")
+        res.status(400).json({
+            message: "Invalid inputs"
+        });
         return;
     }
-    let user = await prismaClient.user.findFirst({
+
+    const user = await prismaClient.user.findUnique({
         where: {
             username: data.data.username
         }
-    })
-    if (user?.password !== data.data.password) {
-        res.status(403).json({
-            message: "Wrong password"
-        })
+    });
+
+    if (!user?.passwordHashed) {
+        res.status(401).json({
+            message: "Invalid credentials"
+        });
         return;
     }
-    let token = jwt.sign({
-        sub: user.id
-    }, process.env.JWT_SECRET!)
+
+    const isValidPassword = await Bun.password.verify(
+        data.data.password,
+        user.password
+    );
+
+    if (!isValidPassword) {
+        res.status(401).json({
+            message: "Invalid credentials"
+        });
+        return;
+    }
+
+    const token = jwt.sign(
+        { sub: user.id },
+        process.env.JWT_SECRET!
+    );
+
     res.json({
-        jwt:token
-    })
-})
+        jwt: token
+    });
+});
 
 app.get("/websites", authMiddleware, async (req, res) => {
     const websites = await prismaClient.website.findMany({
