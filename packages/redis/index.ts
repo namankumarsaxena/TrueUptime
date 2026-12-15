@@ -6,6 +6,14 @@ const client = await createClient()
 
 type WebsiteEvent = {url: string, id: string}
 
+type MessageType = {
+    id: string,
+    message: {
+        url: string,
+        id: string
+    }
+}
+
 const STREAM_NAME = 'betteruptime:website';
 
 async function xAdd({url, id}: WebsiteEvent) {
@@ -26,7 +34,7 @@ export async function xAddBulk(websites: WebsiteEvent[]) {
     }
 } 
 
-export async function xReadGroup(consumerGroup: string, workerId: string): Promise<any> {
+export async function xReadGroup(consumerGroup: string, workerId: string): Promise<MessageType[] | undefined> {
     const res = await client.xReadGroup(
         consumerGroup, workerId, {
             key: STREAM_NAME,
@@ -35,10 +43,15 @@ export async function xReadGroup(consumerGroup: string, workerId: string): Promi
             'COUNT': 5
         }
     );
-    console.log(res);
-    return res;
+    let message: MessageType[] | undefined = res?.[0]?.messages;
+    return message
 }
 
-export async function xAck(consumerGroup: string, eventId: string) {
+async function xAck(consumerGroup: string, eventId: string) {
     const res = await client.xAck(STREAM_NAME, consumerGroup, eventId)
+}
+
+export async function xAckBulk(consumerGroup: string, eventIds: string[]) {
+    eventIds.map(eventId => xAck(consumerGroup, eventId)
+    )
 }
