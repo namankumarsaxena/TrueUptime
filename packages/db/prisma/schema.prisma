@@ -1,0 +1,50 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id    String    @id    @default(uuid())
+  username     String
+  password     String
+  websites   Website[]
+}
+
+model Website {
+  id     String   @id     @default(uuid())
+  url         String
+  timeAdded   DateTime  
+  userId      String
+  ticks       WebsiteTick[]
+  User        User  @relation(fields: [userId], references: [id])
+}
+
+model Region {
+  id       String  @id   @default(uuid())
+  name     String
+  ticks    WebsiteTick[]
+}
+
+
+model WebsiteTick {
+  id   String    @id   @default(uuid())
+  response_time_ms      Int
+  status        WebsiteStatus
+  website    Website  @relation(fields:[website_id], references: [id])
+  region   Region    @relation(fields: [region_id], references: [id])
+  region_id     String
+  website_id    String  
+  createdAt     DateTime  @default(now())
+}
+
+
+enum WebsiteStatus {
+  Up
+  Down
+  Unknown
+}
