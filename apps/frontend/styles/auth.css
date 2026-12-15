@@ -1,0 +1,124 @@
+.auth {
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 50% 1fr;
+  background: white;
+}
+.visual {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 95% 90%, #7140e4, transparent 58%),
+    linear-gradient(145deg, #130f32 10%, #281965 64%, #4022a4);
+  color: white;
+  padding: clamp(35px, 5vw, 96px);
+}
+.visual .brand span {
+  background: #ffffff;
+  color: #6544ec;
+}
+.visual .brand {
+  font-size: 25px;
+}
+.intro {
+  margin-top: clamp(64px, 12vh, 170px);
+}
+.intro h1 {
+  font-weight: 650;
+  font-size: clamp(46px, 5.1vw, 95px);
+  letter-spacing: -0.062em;
+  line-height: 1.04;
+}
+.intro span {
+  color: #a38aff;
+}
+.intro p {
+  margin-top: 22px;
+  color: #d5d0f4;
+  max-width: 385px;
+  font-size: clamp(16px, 1.3vw, 21px);
+  line-height: 1.6;
+}
+.landscape {
+  position: absolute;
+  inset: auto 0 0;
+  height: 49%;
+  z-index: -1;
+  background: url("/waves.svg") center bottom/100% 100% no-repeat;
+}
+.access {
+  display: grid;
+  place-items: center;
+  padding: 46px;
+}
+.login {
+  width: min(100%, 392px);
+  min-width: 0;
+}
+.login h2 {
+  font-size: 36px;
+  letter-spacing: -0.047em;
+}
+.login h2 + p {
+  margin: 9px 0 35px;
+  font-size: 16px;
+}
+.login .primary {
+  width: 100%;
+  margin-top: 26px;
+  height: 48px;
+  font-size: 15px;
+  gap: 10px;
+}
+.switch {
+  text-align: center;
+  margin-top: 28px;
+  color: var(--sub);
+  font-size: 14px;
+}
+@media (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .visual {
+    padding: 32px 7%;
+    height: 155px;
+  }
+  .intro {
+    display: none;
+  }
+  .landscape {
+    height: 145px;
+    background-size: cover;
+    background-position: center 40%;
+  }
+  .access {
+    padding: 40px 7%;
+    align-items: start;
+  }
+  .login {
+    margin-top: 4vh;
+  }
+  .login h2 {
+    font-size: 30px;
+  }
+  .field input {
+    font-size: 16px;
+  }
+}
+@media (min-width: 801px) and (max-height: 760px) {
+  .visual {
+    min-height: 690px;
+  }
+  .intro {
+    margin-top: 65px;
+  }
+  .intro h1 {
+    font-size: min(5vw, 64px);
+  }
+  .landscape {
+    height: 42%;
+  }
+}

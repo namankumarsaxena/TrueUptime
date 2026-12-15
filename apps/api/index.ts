@@ -1,8 +1,8 @@
 import "dotenv/config";
-import jwt from "jsonwebtoken"
-import express from "express"
+import jwt from "jsonwebtoken";
+import express from "express";
 const app = express();
-import v1Router from "./routes/v1"
+import v1Router from "./routes/v1";
 import { prismaClient } from "@repo/db/client";
 import cors from "cors";
 import { AuthInput } from "./types";
