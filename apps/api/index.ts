@@ -4,8 +4,10 @@ import express from "express"
 const app = express();
 import v1Router from "./routes/v1"
 import { prismaClient } from "@repo/db/client";
+import cors from "cors";
 import { AuthInput } from "./types";
 import { authMiddleware } from "./middleware";
+app.use(cors());
 
 app.use(express.json())
 
@@ -105,7 +107,26 @@ app.post("/user/signin", async (req, res) => {
     })
 })
 
+app.get("/websites", authMiddleware, async (req, res) => {
+    const websites = await prismaClient.website.findMany({
+        where: {
+            userId: req.userId
+        },
+        include: {
+            ticks: {
+                orderBy: [{
+                    createdAt : 'desc'
+            }],
+            take:1
+        }
+    }
+    })
+
+    res.json({
+        websites
+    })
+})
+
 app.listen(3001, () => {
     console.log("server running on http://localhost:3001")
 })
-
