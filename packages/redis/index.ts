@@ -32,7 +32,7 @@ export async function xAddBulk(websites: WebsiteEvent[]) {
             id: website.id
         })
     }
-} 
+}
 
 export async function xReadGroup(consumerGroup: string, workerId: string): Promise<MessageType[] | undefined> {
     const res = await client.xReadGroup(
