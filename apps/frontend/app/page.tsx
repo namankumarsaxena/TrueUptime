@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-provider"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { SESSION } from "@/lib/server/api"
@@ -28,6 +29,7 @@ export default async function Start({
         <div className="landscape" aria-hidden="true" />
       </section>
       <section className="access">
+        <ThemeToggle />
         <AuthForm expired={Boolean((await searchParams).expired)} />
       </section>
     </main>

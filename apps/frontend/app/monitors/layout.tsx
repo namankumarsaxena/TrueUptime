@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/theme-provider"
 import { cookies } from "next/headers"
 import { redirect } from "next/navigation"
 import { SESSION } from "@/lib/server/api"
@@ -18,7 +19,10 @@ export default async function Workspace({
           <Link href="/monitors">
             <Brand />
           </Link>
-          <SignOut />
+          <div className="actions">
+            <ThemeToggle />
+            <SignOut />
+          </div>
         </div>
       </header>
       <main className="wrap workspace">{children}</main>

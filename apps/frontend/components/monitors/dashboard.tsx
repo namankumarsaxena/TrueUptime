@@ -69,20 +69,20 @@ export default function Dashboard() {
                 title: "Total monitors",
                 value: sites.length,
                 Icon: Activity,
-                tone: "violet",
+                tone: "total",
               },
-              { title: "Up", value: up, Icon: ArrowUpCircle, tone: "green" },
+              { title: "Up", value: up, Icon: ArrowUpCircle, tone: "healthy" },
               {
                 title: "Down",
                 value: down,
                 Icon: ArrowDownCircle,
-                tone: "red",
+                tone: "failed",
               },
               {
                 title: "Awaiting data",
                 value: sites.length - up - down,
                 Icon: Clock3,
-                tone: "amber",
+                tone: "awaiting",
               },
             ].map(({ title, value, Icon, tone }) => (
               <div key={title} className="panel stat">
@@ -104,7 +104,7 @@ export default function Dashboard() {
                     <Search />
                     <input
                       type="search"
-                      placeholder="Search websites"
+                      placeholder="Search"
                       aria-label="Search websites"
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
@@ -171,7 +171,7 @@ export default function Dashboard() {
               </>
             ) : (
               <div className="empty">
-                <span className="tile violet">
+                <span className="tile total">
                   <Radio size={27} />
                 </span>
                 <h2>Monitor your first website</h2>

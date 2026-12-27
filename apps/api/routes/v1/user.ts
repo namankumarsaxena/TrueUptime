@@ -3,7 +3,6 @@ import Router from "express"
 import { AuthInput } from "../../types";
 import { prismaClient } from "@repo/db/client";
 import jwt from "jsonwebtoken";
-import { authMiddleware } from "../../middleware";
 
 const router  = Router();
 
@@ -100,6 +99,5 @@ router.post("/signin", async (req, res) => {
         jwt: token
     });
 });
-
 
 export default router;

@@ -109,7 +109,7 @@ export default function Details({ id }: { id: string }) {
             </>
           ) : (
             <div className="panel empty">
-              <span className="tile amber">
+              <span className="tile awaiting">
                 <Clock3 />
               </span>
               <h2>Waiting for the first check</h2>

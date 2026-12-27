@@ -1,5 +1,6 @@
 "use client"
 
+import { Moon, Sun } from "lucide-react"
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
@@ -69,3 +70,19 @@ function ThemeHotkey() {
 }
 
 export { ThemeProvider }
+
+export function ThemeToggle() {
+  const { resolvedTheme, setTheme } = useTheme()
+  return (
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label="Toggle light and dark theme"
+      title="Toggle theme (D)"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    >
+      <Sun aria-hidden className="sun" />
+      <Moon aria-hidden className="moon" />
+    </button>
+  )
+}

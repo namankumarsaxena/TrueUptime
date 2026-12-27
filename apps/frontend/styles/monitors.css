@@ -3,7 +3,7 @@
   margin: auto;
 }
 header {
-  background: white;
+  background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
 header .wrap {
@@ -45,10 +45,10 @@ dialog p {
 .panel,
 dialog {
   border-radius: 15px;
-  background: white;
+  background: var(--surface);
   border: 1px solid var(--line);
   overflow: hidden;
-  box-shadow: 0 2px 4px #16134203;
+  box-shadow: 0 2px 4px #00000006;
 }
 .stats {
   display: grid;
@@ -81,26 +81,29 @@ dialog {
   place-items: center;
   flex: none;
 }
-.violet {
-  background: #efecff;
-  color: var(--accent);
+.tile,
+.badge {
+  color: var(--ink);
+  background: var(--soft);
 }
-.green,
-.Up {
-  color: var(--green);
-  background: #e3f8ee;
+.failed,
+.badge.Down {
+  background: var(--accent);
+  color: var(--surface);
 }
-.red,
-.Down {
-  color: var(--red);
-  background: #ffeaf0;
+.awaiting,
+.badge:is(.Pending, .Unknown, .Stale) {
+  background: transparent;
+  border: 1px dashed var(--edge);
+  color: var(--sub);
 }
-.amber,
-.Stale,
-.Pending,
-.Unknown {
-  background: #fff4dc;
-  color: #8d5704;
+.badge:not(.Up, .Down) i {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+.badge.Down i {
+  border-radius: 1px;
+  transform: rotate(45deg);
 }
 .tools {
   padding: 19px 22px;
@@ -124,12 +127,12 @@ dialog {
   pointer-events: none;
 }
 select {
-  background: white;
+  background: var(--surface);
   font-size: 14px;
   padding: 0 10px 0 34px;
   height: 40px;
   border-radius: 9px;
-  border: 1px solid #d9dae5;
+  border: 1px solid var(--edge);
 }
 .gridrow {
   display: grid;
@@ -144,16 +147,16 @@ select {
 th {
   font-size: 13px;
   padding-block: 12px;
-  background: #fafafd;
+  background: var(--page);
   color: var(--sub);
   font-weight: 550;
 }
 .site:hover {
-  background: #faf9ff;
+  background: var(--soft);
 }
 .site > svg,
 .address svg {
-  color: #888c9f;
+  color: var(--sub);
   flex: none;
 }
 .address {
@@ -221,7 +224,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #17162e66;
+  background: #00000077;
   backdrop-filter: blur(3px);
 }
 dialog .actions {
@@ -255,7 +258,7 @@ dialog .actions {
   background: repeating-linear-gradient(
     to top,
     transparent 0 39px,
-    #efeff580 39px 40px
+    var(--line) 39px 40px
   );
 }
 .bars div {
@@ -270,14 +273,16 @@ dialog .actions {
 .bars i {
   width: 100%;
   max-width: 50px;
-  background: #8268ee;
+  background: var(--ink);
   border-radius: 5px 5px 0 0;
 }
 .bars i.Down {
-  background: #e96c85;
+  background: repeating-linear-gradient(135deg, var(--ink) 0 3px, var(--surface) 3px 6px);
+  border: 1px solid var(--ink);
 }
 .bars i.Unknown {
-  background: #d5a94d;
+  background: var(--soft);
+  border: 1px dashed var(--sub);
 }
 .axis {
   margin-top: 9px;

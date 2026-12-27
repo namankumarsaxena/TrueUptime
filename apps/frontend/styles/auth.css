@@ -2,21 +2,19 @@
   min-height: 100svh;
   display: grid;
   grid-template-columns: 50% 1fr;
-  background: white;
+  background: var(--surface);
 }
 .visual {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 95% 90%, #7140e4, transparent 58%),
-    linear-gradient(145deg, #130f32 10%, #281965 64%, #4022a4);
+  background: #080808;
   color: white;
   padding: clamp(35px, 5vw, 96px);
 }
 .visual .brand span {
   background: #ffffff;
-  color: #6544ec;
+  color: #080808;
 }
 .visual .brand {
   font-size: 25px;
@@ -31,11 +29,11 @@
   line-height: 1.04;
 }
 .intro span {
-  color: #a38aff;
+  color: #999;
 }
 .intro p {
   margin-top: 22px;
-  color: #d5d0f4;
+  color: #c2c2c2;
   max-width: 385px;
   font-size: clamp(16px, 1.3vw, 21px);
   line-height: 1.6;
@@ -47,10 +45,19 @@
   z-index: -1;
   background: url("/waves.svg") center bottom/100% 100% no-repeat;
 }
+.dark .visual {
+  background: #050505;
+  border-right: 1px solid var(--line);
+}
+.access > .theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: 4vw;
+}
 .access {
   display: grid;
   place-items: center;
-  padding: 46px;
+  padding: 88px 46px;
 }
 .login {
   width: min(100%, 392px);
@@ -86,6 +93,10 @@
     padding: 32px 7%;
     height: 155px;
   }
+  .access > .theme-toggle {
+    right: 7%;
+    top: 30px;
+  }
   .intro {
     display: none;
   }
@@ -94,7 +105,16 @@
     background-size: cover;
     background-position: center 40%;
   }
-  .access {
+  .dark .visual {
+  background: #050505;
+  border-right: 1px solid var(--line);
+}
+.access > .theme-toggle {
+  position: absolute;
+  top: 28px;
+  right: 4vw;
+}
+.access {
     padding: 40px 7%;
     align-items: start;
   }
